@@ -2,7 +2,7 @@
 
 项目④：**Marp vs slide-renderer 双链路对比实验**。同一份 4 页内容（敦煌稿：封面/要点页/KPI 页/结语页）分别用 Marp（Markdown→HTML/PPTX/PNG）和 slide-renderer（JSON→飞书 Slides XML）产出，实测耗时、可控性、spec 还原度与交付物形态。
 
-配套项目：[slide-renderer](https://github.com/shanqiu-123/slide-renderer)、[ppt-doctor-mcp](https://github.com/shanqiu-123/ppt-doctor-mcp)、[slide-contact-sheet](https://github.com/shanqiu-123/slide-contact-sheet)。
+配套项目：[slide-renderer](https://github.com/shanqiu-123/slide-renderer)、[ppt-doctor-mcp](https://github.com/shanqiu-123/ppt-doctor-mcp)、[slide-contact-sheet](https://github.com/shanqiu-123/slide-contact-sheet)、[marp-to-renderer](https://github.com/shanqiu-123/marp-to-renderer)。
 
 ## 实测数据（2026-12-27，Windows 11 / Node v22.23.2 / Python 3.12.10）
 
@@ -35,11 +35,18 @@
 - **快速起稿 / 离线交付 / Git 原生协作 → Marp**：一个 md 文件管整稿、diff 友好、11 秒出全套 PNG/PPTX，适合内容优先、版式从简的汇报和分享。
 - **两者不互斥**：Marp 适合当“草稿机”快速过内容，定稿后把同 spec 页面交给渲染器精排上线。
 
+## 后记（项目⑤）
+
+本项目发现的渲染器路线 KPI 溢出问题（真机截图不露馅、lint 才能抓住）已在 slide-renderer v0.5 修复
+（KPI 宽度自适应、右缘对齐 880）；本仓库 renderer/*.xml 已用修复版重渲染，在线稿重建为 v2：
+https://my.feishu.cn/slides/BcECs9eNRlBhBMdHVOTcuuWinfd 。
+“Marp 草稿 → 渲染器 JSON”的人工转换步骤也已被 [marp-to-renderer](https://github.com/shanqiu-123/marp-to-renderer) 自动化。
+
 ## 目录
 
 - `marp/`：content.md + theme.css + 导出的 PNG/PPTX
 - `renderer/`：4 个 JSON + 渲染 XML + 真机截图
-- 在线稿：https://my.feishu.cn/slides/CZkPslfAZlnJHddWul2ciWy7n4f
+- 在线稿：v1 https://my.feishu.cn/slides/CZkPslfAZlnJHddWul2ciWy7n4f / v2（修复版）https://my.feishu.cn/slides/BcECs9eNRlBhBMdHVOTcuuWinfd
 
 ## License
 
