@@ -1,0 +1,39 @@
+/* marp-compare: 全屏叙事暗色版（对齐 slide-renderer spec v1，等比换算 960x540 -> 1280x720）
+   色板: 暗底 rgb(24,24,24) / 主字 rgba(245,241,233,1) / 次字 rgba(156,156,148,1) / 强调金 rgba(212,165,90,1)
+   字号: hero 68->90 / title 40->53 / body 21->28 / caption 14->19
+   主轴 x=80 -> 107 (按 4:3 宽度等比 80/960*1280) */
+
+/* @theme marp-compare */
+
+@import 'default';
+
+section {
+  background: rgb(24, 24, 24);
+  color: rgba(245, 241, 233, 1);
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  padding: 85px 107px;
+  text-align: left;
+}
+
+h1 { font-size: 90px; color: rgba(245, 241, 233, 1); margin: 0; }
+h2 { font-size: 53px; color: rgba(245, 241, 233, 1); margin: 24px 0 0 0; }
+h5 { font-size: 19px; color: rgba(212, 165, 90, 1); margin: 0; font-weight: 400; letter-spacing: 2px; }
+p  { font-size: 28px; color: rgba(156, 156, 148, 1); margin: 24px 0 0 0; }
+ul { font-size: 28px; color: rgba(156, 156, 148, 1); margin: 40px 0 0 0; line-height: 2.0; }
+li::marker { color: rgba(212, 165, 90, 1); }
+
+section.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+section.cover h1 { font-size: 90px; }
+section.cover h5 { margin-top: 28px; }
+
+section.kpi h1 {
+  font-size: 160px;
+  color: rgba(212, 165, 90, 1);
+  margin-top: 48px;
+}
+
+section.closing h2 { color: rgba(245, 241, 233, 1); }
